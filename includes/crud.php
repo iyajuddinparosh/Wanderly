@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__.'/config.php';
+function createDestination($data){global $pdo;$s=$pdo->prepare('INSERT INTO destinations(category_id,name,country,description,image_url,best_time) VALUES(?,?,?,?,?,?)');$s->execute([$data['category_id']?:null,trim($data['name']),trim($data['country']),trim($data['description']),$data['image_url']??null,$data['best_time']??null]);return (int)$pdo->lastInsertId();}
+function getDestinations($query=[]){global $pdo;$sql='SELECT d.*,c.name category FROM destinations d LEFT JOIN categories c ON c.id=d.category_id WHERE 1=1';$p=[];$q=trim($query['q']??'');if($q){$sql.=' AND (d.name LIKE ? OR d.country LIKE ?)';$p=['%'.$q.'%','%'.$q.'%'];}if(!empty($query['category'])){$sql.=' AND c.name=?';$p[]=$query['category'];}$sql.=' ORDER BY d.name';$s=$pdo->prepare($sql);$s->execute($p);return $s->fetchAll();}
+function createTripPlan($userId,$data){global $pdo;$s=$pdo->prepare('INSERT INTO trips(user_id,title,start_date,end_date,notes) VALUES(?,?,?,?,?)');$s->execute([$userId,trim($data['title']),$data['start_date']?:null,$data['end_date']?:null,trim($data['notes']??'')]);return (int)$pdo->lastInsertId();}
+function getUserTrips($userId){global $pdo;$s=$pdo->prepare('SELECT * FROM trips WHERE user_id=? ORDER BY created_at DESC');$s->execute([$userId]);return $s->fetchAll();}
+function updateProfile($userId,$data){global $pdo;$s=$pdo->prepare('UPDATE users SET name=?,bio=? WHERE id=?');$s->execute([trim($data['name']),trim($data['bio']??''),$userId]);}
+function updateTrip($userId,$tripId,$data){global $pdo;$s=$pdo->prepare('UPDATE trips SET title=?,start_date=?,end_date=?,notes=? WHERE id=? AND user_id=?');$s->execute([trim($data['title']),$data['start_date']?:null,$data['end_date']?:null,trim($data['notes']??''),$tripId,$userId]);return $s->rowCount();}
+function deleteTrip($userId,$tripId){global $pdo;$s=$pdo->prepare('DELETE FROM trips WHERE id=? AND user_id=?');$s->execute([$tripId,$userId]);return $s->rowCount();}
+function deleteStory($userId,$storyId,$admin=false){global $pdo;$sql='DELETE FROM stories WHERE id=?'.($admin?'':' AND user_id=?');$s=$pdo->prepare($sql);$admin?$s->execute([$storyId]):$s->execute([$storyId,$userId]);return $s->rowCount();}
+function calculateTotalBudget($expenses){return array_reduce($expenses,fn($sum,$e)=>$sum+(float)($e['amount']??0),0.0);}

@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/../includes/config.php';require_once __DIR__.'/../includes/security.php';require_once __DIR__.'/../includes/media.php';header('Content-Type: application/json');if(!logged_in()) {http_response_code(401);echo json_encode(['error'=>'Login required']);exit;}try{$path=uploadMedia($_FILES['media']??[]);http_response_code(201);echo json_encode(['path'=>$path]);}catch(Throwable $e){http_response_code(400);echo json_encode(['error'=>$e->getMessage()]);}

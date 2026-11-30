@@ -1,0 +1,1 @@
+<footer class="footer"><div><a class="brand" href="/wanderly/index.php"><span class="brand-mark">✦</span> wanderly</a><p>Find places that make you feel alive.</p></div><span>Made for curious travelers · Web Programming Project</span></footer><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="/wanderly/assets/js/app.js"></script></body></html>

@@ -1,0 +1,7 @@
+{
+ "info":{"name":"Wanderly API smoke tests","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "item":[
+ {"name":"Destinations GET","request":{"method":"GET","url":"http://localhost/wanderly/api/route.php?resource=destinations"}},
+ {"name":"Trips GET (Bearer token)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"http://localhost/wanderly/api/route.php?resource=trips"}},
+ {"name":"Trip POST (Bearer token)","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"title\":\"API test trip\"}"},"url":"http://localhost/wanderly/api/route.php?resource=trips"}}
+ ]}

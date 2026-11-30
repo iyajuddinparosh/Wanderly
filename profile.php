@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/security.php';
@@ -339,3 +340,6 @@ $initial = strtoupper(substr($user['name'], 0, 1));
 </main>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
+=======
+<?php require 'includes/config.php';require_login();$page_title='Profile';$s=$pdo->prepare('SELECT name,email,bio,created_at FROM users WHERE id=?');$s->execute([$_SESSION['user_id']]);$u=$s->fetch();if($_SERVER['REQUEST_METHOD']==='POST'){$bio=trim($_POST['bio']??'');$pdo->prepare('UPDATE users SET bio=? WHERE id=?')->execute([$bio,$_SESSION['user_id']]);header('Location: profile.php');exit;}require 'includes/header.php';?><main class="page-wrap"><div class="page-heading"><p class="eyebrow">YOUR WANDERLY PROFILE</p><h1><?=e($u['name'])?></h1><p><?=e($u['email'])?></p></div><form class="form-panel" method="POST"><label>About you<textarea name="bio"><?=e($u['bio'])?></textarea></label><button class="btn btn-dark">Save profile</button></form><div class="profile-links"><a class="btn btn-outline" href="trips.php">My trips</a><a class="btn btn-outline" href="favorites.php">My wishlist</a></div></main><?php require 'includes/footer.php';?>
+>>>>>>> origin/main

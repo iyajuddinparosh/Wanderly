@@ -28,7 +28,11 @@ function sendOTPEmail($email, $otp)
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
+<<<<<<< HEAD
 		$mail->setFrom('no-reply@parosh.bro.bd', 'Wanderly');
+=======
+        $mail->setFrom('onboarding@resend.dev', 'Wanderly');
+>>>>>>> origin/main
         $mail->addAddress($email);
 
         $mail->isHTML(true);

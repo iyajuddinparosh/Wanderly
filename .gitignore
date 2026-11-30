@@ -18,5 +18,8 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+<<<<<<< HEAD
 
 *.sql
+=======
+>>>>>>> origin/main

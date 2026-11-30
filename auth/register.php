@@ -1,9 +1,13 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 <?php
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/security.php';
 
 $error = '';
+<<<<<<< HEAD
 $name = '';
 $email = '';
 
@@ -19,12 +23,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Name must contain at least 2 characters.';
     } elseif (strlen($name) > 100) {
         $error = 'Name cannot exceed 100 characters.';
+=======
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requireCSRF();
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    if (strlen($name) < 2) {
+        $error = 'Name must contain at least 2 characters.';
+>>>>>>> origin/main
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Please enter a valid email.';
     } elseif (strlen($password) < 8) {
         $error = 'Password must contain at least 8 characters.';
+<<<<<<< HEAD
     } elseif ($password !== $confirmPassword) {
         $error = 'Passwords do not match.';
+=======
+>>>>>>> origin/main
     } else {
         try {
             $stmt = $pdo->prepare(
@@ -43,6 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_id'] = (int)$pdo->lastInsertId();
             $_SESSION['user_name'] = $name;
             $_SESSION['role'] = 'user';
+<<<<<<< HEAD
+=======
+            require_once __DIR__ . '/../includes/security.php';
+>>>>>>> origin/main
 
             $_SESSION['api_token'] = createJWT(
                 $_SESSION['user_id'],
@@ -52,12 +74,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             header('Location: ../index.php');
             exit;
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
         } catch (PDOException $e) {
             if ($e->getCode() === '23000') {
                 $error = 'This email is already registered.';
             } else {
+<<<<<<< HEAD
                 error_log('Registration error: ' . $e->getMessage());
+=======
+>>>>>>> origin/main
                 $error = 'Registration failed. Please try again.';
             }
         }
@@ -70,17 +98,25 @@ require __DIR__ . '/../includes/header.php';
 
 <main class="page-wrap auth-wrap">
     <div class="auth-card">
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
         <p class="eyebrow">YOUR NEXT ADVENTURE</p>
         <h1>Create an account</h1>
         <p>Save places and build journeys of your own.</p>
 
         <?php if ($error): ?>
+<<<<<<< HEAD
             <p class="error" role="alert"><?= e($error) ?></p>
+=======
+            <p class="error"><?= e($error) ?></p>
+>>>>>>> origin/main
         <?php endif; ?>
 
         <form method="POST">
             <?= csrfField() ?>
+<<<<<<< HEAD
 
             <label>
                 Full name
@@ -93,10 +129,17 @@ require __DIR__ . '/../includes/header.php';
                     autocomplete="name"
                     value="<?= e($name) ?>"
                 >
+=======
+            <label>
+                Full name
+                <input name="name" required minlength="2"
+                    autocomplete="name">
+>>>>>>> origin/main
             </label>
 
             <label>
                 Email
+<<<<<<< HEAD
                 <input
                     type="email"
                     name="email"
@@ -104,10 +147,15 @@ require __DIR__ . '/../includes/header.php';
                     autocomplete="email"
                     value="<?= e($email) ?>"
                 >
+=======
+                <input type="email" name="email" required
+                    autocomplete="email">
+>>>>>>> origin/main
             </label>
 
             <label>
                 Password
+<<<<<<< HEAD
                 <div style="position:relative;">
                     <input
                         type="password"
@@ -148,6 +196,10 @@ require __DIR__ . '/../includes/header.php';
                         style="position:absolute; right:10px; top:50%; transform:translateY(-50%); border:0; background:transparent; cursor:pointer;"
                     >Show</button>
                 </div>
+=======
+                <input type="password" name="password" required
+                    minlength="8" autocomplete="new-password">
+>>>>>>> origin/main
             </label>
 
             <button class="btn btn-dark" type="submit">
@@ -157,6 +209,7 @@ require __DIR__ . '/../includes/header.php';
 
         <p>
             Already a member?
+<<<<<<< HEAD
             <a class="text-link" href="login.php">Log in</a>
         </p>
 
@@ -206,3 +259,13 @@ password.addEventListener('input', function () {
 </script>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
+=======
+            <a class="text-link" href="login.php">
+                Log in
+            </a>
+        </p>
+    </div>
+</main>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>
+>>>>>>> origin/main

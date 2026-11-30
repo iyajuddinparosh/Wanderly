@@ -1,18 +1,13 @@
-<<<<<<< HEAD
 
 <?php
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-=======
-<?php
->>>>>>> origin/main
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/security.php';
 
 $error = '';
-<<<<<<< HEAD
 $success = '';
 $email = '';
 
@@ -23,11 +18,6 @@ if (isset($_GET['password_reset']) && $_GET['password_reset'] === 'success') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requireCSRF();
 
-=======
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    requireCSRF();
->>>>>>> origin/main
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
@@ -36,11 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $stmt = $pdo->prepare(
             "SELECT id, name, email, password_hash, role
-<<<<<<< HEAD
              FROM users WHERE email = ? LIMIT 1"
-=======
-     FROM users WHERE email = ? LIMIT 1"
->>>>>>> origin/main
         );
         $stmt->execute([$email]);
         $user = $stmt->fetch();
@@ -52,11 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_name'] = $user['name'];
             $_SESSION['role'] = $user['role'] ?? 'user';
 
-<<<<<<< HEAD
-=======
-            require_once __DIR__ . '/../includes/security.php';
-
->>>>>>> origin/main
             $_SESSION['api_token'] = createJWT(
                 $user['id'],
                 $_SESSION['role'],
@@ -77,15 +58,11 @@ require __DIR__ . '/../includes/header.php';
 
 <main class="page-wrap auth-wrap">
     <div class="auth-card">
-<<<<<<< HEAD
 
-=======
->>>>>>> origin/main
         <p class="eyebrow">WELCOME BACK</p>
         <h1>Log in</h1>
         <p>Pick up where your journey left off.</p>
 
-<<<<<<< HEAD
         <?php if ($success): ?>
             <p class="success" role="status">
                 <?= e($success) ?>
@@ -96,15 +73,10 @@ require __DIR__ . '/../includes/header.php';
             <p class="error" role="alert">
                 <?= e($error) ?>
             </p>
-=======
-        <?php if ($error): ?>
-            <p class="error"><?= e($error) ?></p>
->>>>>>> origin/main
         <?php endif; ?>
 
         <form method="POST">
             <?= csrfField() ?>
-<<<<<<< HEAD
 
             <label>
                 Email
@@ -115,17 +87,10 @@ require __DIR__ . '/../includes/header.php';
                     autocomplete="email"
                     value="<?= e($email) ?>"
                 >
-=======
-            <label>
-                Email
-                <input type="email" name="email" required
-                    autocomplete="email">
->>>>>>> origin/main
             </label>
 
             <label>
                 Password
-<<<<<<< HEAD
                 <div style="position: relative;">
                     <input
                         type="password"
@@ -156,12 +121,6 @@ require __DIR__ . '/../includes/header.php';
                 </a>
             </div>
 
-=======
-                <input type="password" name="password" required
-                    autocomplete="current-password">
-            </label>
-
->>>>>>> origin/main
             <button class="btn btn-dark" type="submit">
                 Log in
             </button>
@@ -173,7 +132,6 @@ require __DIR__ . '/../includes/header.php';
                 Create account
             </a>
         </p>
-<<<<<<< HEAD
 
     </div>
 </main>
@@ -194,9 +152,3 @@ toggleButton.addEventListener('click', function () {
 </script>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-=======
-    </div>
-</main>
-
-<?php require __DIR__ . '/../includes/footer.php'; ?>
->>>>>>> origin/main

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 <?php
 require_once __DIR__ . '/../includes/config.php';
@@ -86,6 +85,3 @@ require __DIR__ . '/../includes/header.php';
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-=======
-<?php require '_guard.php';$counts=[];foreach(['users','destinations','trips','stories','reviews'] as $t){$counts[$t]=$pdo->query('SELECT COUNT(*) FROM `'.$t.'`')->fetchColumn();}$recent=$pdo->query('SELECT name,email,created_at FROM users ORDER BY id DESC LIMIT 6')->fetchAll();admin_header('Overview');?><section class="welcome"><h1>Welcome back.</h1><p>Here's what's happening across Wanderly.</p></section><div class="stats"><?php foreach($counts as $label=>$value):?><article><small><?=e(ucfirst($label))?></small><strong><?=e($value)?></strong></article><?php endforeach;?></div><section class="panel"><h2>Recent users</h2><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead><tbody><?php foreach($recent as $u):?><tr><td><?=e($u['name'])?></td><td><?=e($u['email'])?></td><td><?=e($u['created_at'])?></td></tr><?php endforeach;?></tbody></table></section><?php admin_footer();?>
->>>>>>> origin/main

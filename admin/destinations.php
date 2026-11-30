@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 <?php
 require_once __DIR__ . '/_guard.php';
@@ -272,6 +271,3 @@ admin_header('Destination Management');
 </section>
 
 <?php admin_footer(); ?>
-=======
-<?php require '_guard.php';$msg='';if($_SERVER['REQUEST_METHOD']==='POST'){if(isset($_POST['delete'])){$s=$pdo->prepare('DELETE FROM destinations WHERE id=?');$s->execute([(int)$_POST['id']]);$msg='Destination deleted.';}else{$name=trim($_POST['name']??'');$country=trim($_POST['country']??'');$desc=trim($_POST['description']??'');$img=trim($_POST['image_url']??'');$best=trim($_POST['best_time']??'');$cat=(int)($_POST['category_id']??0);if($name&&$country&&$desc){$s=$pdo->prepare('INSERT INTO destinations(category_id,name,country,description,image_url,best_time) VALUES(?,?,?,?,?,?)');$s->execute([$cat?:null,$name,$country,$desc,$img,$best]);$msg='Destination added.';}}}$rows=$pdo->query('SELECT d.*,c.name category FROM destinations d LEFT JOIN categories c ON c.id=d.category_id ORDER BY d.id DESC')->fetchAll();$cats=$pdo->query('SELECT id,name FROM categories')->fetchAll();admin_header('Destinations');?><section class="panel"><h2>Add destination</h2><?php if($msg):?><p class="success"><?=e($msg)?></p><?php endif;?><form method="post" class="form-grid"><input name="name" placeholder="Destination name" required><input name="country" placeholder="Country" required><select name="category_id"><option value="">Category</option><?php foreach($cats as $c):?><option value="<?=e($c['id'])?>"><?=e($c['name'])?></option><?php endforeach;?></select><input name="best_time" placeholder="Best time to visit"><input name="image_url" placeholder="Image URL" class="wide"><textarea name="description" placeholder="Description" required class="wide"></textarea><button>Add destination</button></form></section><section class="panel"><h2>Destination list (<?=count($rows)?>)</h2><table><thead><tr><th>Name</th><th>Country</th><th>Category</th><th>Action</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=e($r['name'])?></td><td><?=e($r['country'])?></td><td><?=e($r['category']??'—')?></td><td><form method="post" onsubmit="return confirm('Delete this destination?')"><input type="hidden" name="id" value="<?=e($r['id'])?>"><button class="danger" name="delete">Delete</button></form></td></tr><?php endforeach;?></tbody></table></section><?php admin_footer();?>
->>>>>>> origin/main
